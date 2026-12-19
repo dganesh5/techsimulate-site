@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+---
+<Base>
+  <h1>Building and testing AI agents, in the open.</h1>
+  <p class="muted">Notes, white papers, demos and small products on AI agents, MCP servers and evals.</p>
+
+  <h2>Latest writing</h2>
+  <ul class="list">
+    {posts.map((p) => (
+      <li><a href={`/blog/${p.id}/`}>{p.data.title}</a><time datetime={p.data.date.toISOString()}>{p.data.date.toDateString()}</time></li>
+    ))}
+  </ul>
+  <p><a href="/blog/">All posts</a></p>
+
+  <h2>Demos</h2>
+  <p class="muted">Short walkthroughs of working prototypes. <a href="/demos/">See demos</a></p>
+
+  <h2>Products</h2>
+  <p class="muted">Small tools opening to early users soon. <a href="/products/">See what is coming</a></p>
+</Base>

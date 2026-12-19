@@ -1,0 +1,45 @@
+---
+interface Props { title?: string; description?: string }
+const { title = 'TechSimulate', description = 'Notes, demos and small products on AI agents, MCP and evals.' } = Astro.props;
+const fullTitle = title === 'TechSimulate' ? title : `${title} | TechSimulate`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:global>
+      :root { --fg:#1a1a1a; --muted:#666; --bg:#fdfdfc; --accent:#2457d6; --line:#e6e6e3; }
+      @media (prefers-color-scheme: dark) { :root { --fg:#eaeaea; --muted:#9a9a9a; --bg:#121212; --accent:#7aa2ff; --line:#2a2a2a; } }
+      * { box-sizing: border-box; }
+      body { margin:0; font: 17px/1.65 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--fg); background:var(--bg); }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+      header { border-bottom:1px solid var(--line); }
+      header .wrap { display:flex; justify-content:space-between; align-items:center; height:60px; }
+      header a.brand { font-weight:700; text-decoration:none; color:var(--fg); }
+      nav a { margin-left:18px; color:var(--muted); text-decoration:none; }
+      nav a:hover, a { color:var(--accent); }
+      main { padding: 40px 0 60px; }
+      h1 { font-size: 2rem; line-height:1.2; margin:0 0 12px; }
+      h2 { margin-top: 2.2rem; }
+      .muted { color:var(--muted); }
+      ul.list { list-style:none; padding:0; }
+      ul.list li { padding:12px 0; border-bottom:1px solid var(--line); }
+      ul.list time { color:var(--muted); font-size:.9rem; display:block; }
+      pre { overflow-x:auto; padding:14px; border-radius:8px; }
+      footer { border-top:1px solid var(--line); padding:20px 0; color:var(--muted); font-size:.9rem; }
+    </style>
+  </head>
+  <body>
+    <header><div class="wrap">
+      <a class="brand" href="/">TechSimulate</a>
+      <nav><a href="/blog/">Writing</a><a href="/demos/">Demos</a><a href="/products/">Products</a></nav>
+    </div></header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer><div class="wrap">© {new Date().getFullYear()} TechSimulate</div></footer>
+  </body>
+</html>

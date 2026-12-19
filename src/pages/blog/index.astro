@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Writing" description="Posts and white papers on AI agents, MCP and evals.">
+  <h1>Writing</h1>
+  <ul class="list">
+    {posts.map((p) => (
+      <li><a href={`/blog/${p.id}/`}>{p.data.title}</a><time datetime={p.data.date.toISOString()}>{p.data.date.toDateString()}</time><span class="muted">{p.data.description}</span></li>
+    ))}
+  </ul>
+</Base>
